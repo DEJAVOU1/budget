@@ -179,39 +179,25 @@ const PS=new Date(2026,5,3);// Jun 3 local midnight
 const TS=new Date(2026,5,3);// Jun 3 local midnight
 
 const CATS=[
-  {id:'groceries',  label:'Groceries',        icon:'🛒',weekly:582.5,tracked:true,
-    steps:[{from:'2026-09-23',weekly:580}]},
-  {id:'medical',    label:'Medical',           icon:'🏥',weekly:100,  tracked:true,
-    steps:[{from:'2026-07-01',weekly:250},{from:'2026-09-09',weekly:242.5},{from:'2026-09-23',weekly:240},{from:'2026-10-21',weekly:225}]},
-  {id:'petrolcar',  label:'Petrol / Car',      icon:'⛽',weekly:100,  tracked:true,
-    steps:[{from:'2026-07-29',weekly:115}]},
-  {id:'gifts',      label:'Gifts',             icon:'🎁',weekly:35,   tracked:true,
-    steps:[{from:'2026-07-01',weekly:125},{from:'2026-09-09',weekly:120},{from:'2026-12-30',weekly:62.5}]},
-  {id:'house',      label:'House Purchases',   icon:'🏠',weekly:60,   tracked:true,
-    steps:[{from:'2026-09-23',weekly:65}]},
-  {id:'houserepairs',label:'House Repairs',    icon:'🔧',weekly:35,   tracked:true,
-    steps:[{from:'2026-09-09',weekly:25}]},
-  {id:'beauty',     label:'Beauty',            icon:'💅',weekly:70,   tracked:true,
-    steps:[{from:'2026-07-01',weekly:55}]},
-  {id:'clothes',    label:'Clothes',           icon:'👕',weekly:65,   tracked:true,
-    steps:[{from:'2026-07-01',weekly:55},{from:'2026-09-09',weekly:50}]},
+  {id:'groceries',  label:'Groceries',        icon:'🛒',weekly:605,tracked:true},
+  {id:'medical',    label:'Medical',           icon:'🏥',weekly:225,  tracked:true},
+  {id:'petrolcar',  label:'Petrol / Car',      icon:'⛽',weekly:120,  tracked:true},
+  {id:'gifts',      label:'Gifts',             icon:'🎁',weekly:160,   tracked:true},
+  {id:'house',      label:'House Purchases',   icon:'🏠',weekly:155,   tracked:true},
+  {id:'houserepairs',label:'House Repairs',    icon:'🔧',weekly:12.5,   tracked:true},
+  {id:'beauty',     label:'Beauty',            icon:'💅',weekly:70,   tracked:true},
+  {id:'clothes',    label:'Clothes',           icon:'👕',weekly:42.5,   tracked:true},
   {id:'pttolls',    label:'PT/Tolls/Parking',  icon:'🚌',weekly:23,   tracked:true},
   {id:'uber',       label:'Uber / Taxi / Lime',       icon:'🚗',weekly:10,   tracked:true},
-  {id:'eatingout',  label:'Eating Out',        icon:'🍽',weekly:80,   tracked:true,
-    steps:[{from:'2026-07-01',weekly:75}]},
-  {id:'entertain',  label:'Going Out',         icon:'🎭',weekly:30,   tracked:true,
-    steps:[{from:'2026-09-23',weekly:35}]},
-  {id:'petcare',    label:'Pet Care',          icon:'🐾',weekly:15,   tracked:true},
-  {id:'alcohol',    label:'Alcohol',           icon:'🍷',weekly:35,   tracked:true,
-    steps:[{from:'2026-10-21',weekly:50}]},
+  {id:'eatingout',  label:'Eating Out',        icon:'🍽',weekly:87.5,   tracked:true},
+  {id:'entertain',  label:'Going Out',         icon:'🎭',weekly:60,   tracked:true},
+  {id:'petcare',    label:'Pet Care',          icon:'🐾',weekly:37.5,   tracked:true},
+  {id:'alcohol',    label:'Alcohol',           icon:'🍷',weekly:50,   tracked:true},
   {id:'newtreats',  label:'Treats',            icon:'🍬',weekly:0,    tracked:true,
     steps:[{from:'2026-12-30',weekly:10}]},
-  {id:'kidsschool', label:'Kids School',       icon:'📚',weekly:65,   tracked:false,fixed:true,
-    steps:[{from:'2026-09-09',weekly:52.5}]},
-  {id:'kidssports', label:'Kids Sports',       icon:'⚽',weekly:60,   tracked:false,fixed:true,
-    steps:[{from:'2026-09-09',weekly:55}]},
-  {id:'personalsubs',label:'Subscriptions',    icon:'📱',weekly:10,   tracked:false,fixed:true,
-    steps:[{from:'2026-09-09',weekly:30}]},
+  {id:'kidsschool', label:'Kids School',       icon:'📚',weekly:47.5,   tracked:false,fixed:true},
+  {id:'kidssports', label:'Kids Sports',       icon:'⚽',weekly:17.5,   tracked:false,fixed:true},
+  {id:'personalsubs',label:'Subscriptions',    icon:'📱',weekly:25,   tracked:false,fixed:true},
   {id:'pocketmoney',label:'Pocket Money',      icon:'💰',weekly:15,   tracked:false,fixed:true,
     steps:[{from:'2026-09-23',weekly:20}]},
   {id:'funeralfund',label:'Funeral Fund',      icon:'🕯',weekly:50,   tracked:false,fixed:true},
@@ -223,16 +209,11 @@ const CATS=[
 ];
 
 const SAVINGS=[
-  {id:'overseas2027',label:'Overseas Trip (one-off, active now)', weekly:100,phase:'until2027',
-    steps:[{from:'2026-07-01',weekly:140},{from:'2026-09-09',weekly:145},{from:'2026-09-23',weekly:112.5},{from:'2026-12-30',weekly:163.5}]},
-  {id:'inheritance', label:"Kids' Shares",       weekly:190,phase:'always',
-    steps:[{from:'2026-09-09',weekly:202.5},{from:'2026-09-23',weekly:180}]},
-  {id:'emergency',   label:'Emergency Fund',     weekly:50,phase:'always',
-    steps:[{from:'2026-07-01',weekly:40},{from:'2026-09-09',weekly:50},{from:'2026-09-23',weekly:45}]},
-  {id:'renovation',  label:'Renovation Fund',    weekly:27.5,phase:'always',
-    steps:[{from:'2026-07-01',weekly:25},{from:'2026-09-09',weekly:40},{from:'2026-09-23',weekly:45}]},
-  {id:'localholiday',label:'Local Holiday',      weekly:57.5,phase:'always',
-    steps:[{from:'2026-07-01',weekly:67.5},{from:'2026-09-09',weekly:72.5},{from:'2026-09-23',weekly:67.5},{from:'2026-12-30',weekly:75}]},
+  {id:'overseas2027',label:'Overseas Trip (one-off, active now)', weekly:70.5,phase:'until2027'},
+  {id:'inheritance', label:"Kids' Shares",       weekly:112.5,phase:'always'},
+  {id:'emergency',   label:'Emergency Fund',     weekly:28,phase:'always'},
+  {id:'renovation',  label:'Renovation Fund',    weekly:28,phase:'always'},
+  {id:'localholiday',label:'Local Holiday',      weekly:42,phase:'always'},
   {id:'overseas4yr', label:'Overseas Trip (recurring, starts Jan 2028)', weekly:144,phase:'from2028'},
 ];
 
@@ -451,7 +432,7 @@ function carry(data,pk,id){
   return c;
 }
 function avail(data,pk,id){return fb(id,pk)+carry(data,pk,id)-ps(data,pk,id);}
-function totalSpentAll(data,id){const spk=getPK(0);return Object.entries(data.periods||{}).filter(([k])=>k>=spk).reduce((s,[,p])=>s+((p.transactions||[]).filter(t=>t.catId===id).reduce((a,t)=>a+t.amount,0)),0);}
+function totalSpentAll(data,id){const spk=getPK(0);return Object.entries(data.periods||{}).filter(([k])=>k>=spk).reduce((s,[,p])=>s+((p.transactions||[]).filter(t=>t.catId===id&&!t._deleted).reduce((a,t)=>a+t.amount,0)),0);}
 function totalBudgetAll(id,viewOffset){
   // Budget accumulates one fortnightly allocation per fortnight
   // Each fortnight may have a different rate (stepped budgets), so sum individually
@@ -688,11 +669,13 @@ function render(){
     const savCum=activeSav.filter(s=>s.phase!=='from2028').reduce((a,s)=>a+cumSav(s),0);
     const sq=activeSav.map(s=>mkSavSq(s,cur)).join('');
     // Pay cycle floor card
-    const FLOOR_BASE=29400;
-    const FLOOR_CYCLE_START=new Date(2026,10,4);// 4 Nov 2026 local midnight
-    const daysSinceFloorStart=Math.floor((new Date()-FLOOR_CYCLE_START)/864e5);
-    const cyclesSinceStart=Math.max(0,Math.floor(daysSinceFloorStart/14));
-    const currentFloor=FLOOR_BASE+(cyclesSinceStart*900);
+    const FLOOR_BASE=21340;// floor at start of first fortnight (3 Jun 2026)
+    const FLOOR_START_OFFSET=0;
+    let currentFloor=FLOOR_BASE;
+    for(let i=FLOOR_START_OFFSET;i<getCO();i++){
+      const kk=getPK(i);
+      currentFloor+=SAVINGS.filter(x=>x.phase!=='from2028').reduce((t,x)=>t+savWeeklyAt(x,kk)*2,0);
+    }
     const savedOffset=localStorage.getItem('floorOffset')||'';
     const offsetNum=parseFloat((savedOffset||'').replace(/[^0-9.]/g,''))||0;
     const diff=offsetNum-currentFloor;
