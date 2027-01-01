@@ -1279,9 +1279,11 @@ function generateSnapshot(){
   const barsHtml=topCats.map(function(c){
     // Bar shows actual spend; marker pin shows the cumulative budget allocation
     const scale=maxSpent>0?maxSpent:1;
-    const spentPct=Math.round(Math.min((c.spent/scale)*100,100));
-    const budgetPct=Math.round(Math.min((c.budget/scale)*100,100));
+    const budgetPct=Math.round(Math.min((c.budget/scale)*100,100)*10)/10;
     const over=c.spent>c.budget;
+    // Green runs up to the budget allocation (or spend, if under); red is the portion beyond the budget
+    const greenPct=Math.round(Math.min((Math.min(c.spent,c.budget)/scale)*100,100)*10)/10;
+    const redPct=over?Math.round(Math.min(((c.spent-c.budget)/scale)*100,100-budgetPct)*10)/10:0;
     const diff=c.budget-c.spent;
     const diffStr=(diff>=0?'▼ '+fm(diff)+' remaining':'▲ '+fm(Math.abs(diff))+' over');
     const diffCol=diff>=0?'#1D9E75':'#A32D2D';
@@ -1290,8 +1292,9 @@ function generateSnapshot(){
       +'<span>'+c.icon+' '+c.label+'</span>'
       +'<span><span style="color:#888;font-size:11px">Budget: '+fm(c.budget)+'</span> &nbsp; <span style="font-weight:700">Spent: '+fm(c.spent)+'</span> &nbsp; <span style="color:'+diffCol+';font-size:11px">'+diffStr+'</span></span></div>'
       +'<div style="position:relative;background:#EEEBE4;border-radius:4px;height:12px;overflow:visible">'
-      +'<div style="width:'+spentPct+'%;height:100%;background:'+(over?'#A32D2D':'#1D9E75')+';border-radius:4px;transition:width 0.3s"></div>'
-      +'<div style="position:absolute;top:-3px;left:'+budgetPct+'%;width:2px;height:18px;background:#1A1917;border-radius:1px" title="Budget allocation"></div>'
+      +'<div style="position:absolute;top:0;left:0;width:'+greenPct+'%;height:100%;background:#1D9E75;border-radius:4px '+(over?'0 0':'4px 4px')+' 4px;-webkit-print-color-adjust:exact;print-color-adjust:exact"></div>'
+      +(over?'<div style="position:absolute;top:0;left:'+budgetPct+'%;width:'+redPct+'%;height:100%;background:#A32D2D;border-radius:0 4px 4px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact"></div>':'')
+      +'<div style="position:absolute;top:-3px;left:'+budgetPct+'%;width:2px;height:18px;background:#1A1917;border-radius:1px;-webkit-print-color-adjust:exact;print-color-adjust:exact" title="Budget allocation"></div>'
       +'</div>'
       +'</div>';
   }).join('');
